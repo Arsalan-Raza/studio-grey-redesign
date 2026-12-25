@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+shots/
+heights.json
+__pycache__/
+src/
+site-v1/

@@ -1,0 +1,2 @@
+const cf = $('#cf'); cf.addEventListener('submit', e => { e.preventDefault(); const v = k => cf.elements[k].value.trim(); window.open(wa(`Salam Studio Grey, my name is ${v('n')} (${v('t')}${v('e') ? ', ' + v('e') : ''}). I want to ask about ${v('m')}.`), '_blank', 'noopener') });
+$('#cr').innerHTML = [['WhatsApp and calls', PHONE], ['Email', EMAIL, 'mailto:' + EMAIL], ['Workshop', ADDRESS], ['Open', HOURS]].map(r => `<${r[2] ? 'a href="' + r[2] + '"' : 'div'} class="cl"><strong>${r[0]}</strong><span class="d">${r[1]}</span></${r[2] ? 'a' : 'div'}>`).join('');
