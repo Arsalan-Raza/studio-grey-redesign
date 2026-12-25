@@ -64,3 +64,7 @@ page('news.html','news','News | Studio Grey','News from the Studio Grey workshop
 page('privacy-policy.html','privacy','Privacy policy | Studio Grey','Studio Grey privacy policy.',ban('Privacy policy')+'<section class="sec" style="padding-top:20px" data-sec="main"><div class="in"><p style="max-width:760px"><span class="tag" style="margin:0 0 20px;display:inline-block">[PRIVACY POLICY TEXT]</span><br>The store’s own policy text loads here from Shopify settings.</p></div></section>')
 page('404.html','404','Page not found | Studio Grey','This page does not exist.',ban('Page not found','The link may be old, or the piece may have found a home.')+'<section class="sec" style="padding-top:0;padding-bottom:70px" data-sec="main"><a class="bt" href="shop.html">Shop all pieces</a></section><section data-sec="product_list"><div class="gd" data-cards="also"></div></section>')
 print('pages', len(list(S.glob('*.html'))))
+
+# On the web, a wrong address inside a folder (/a/b) still has to find the styles and links at the top level.
+f = __import__('pathlib').Path(__file__).parent / 'site/404.html'; s = f.read_text(encoding='utf-8')
+f.write_text(s.replace('<title>', "<script>if (location.protocol !== 'file:' && location.pathname.lastIndexOf('/') > 0) document.write('<base href=\"/\">')</script>\n<title>", 1), encoding='utf-8', newline='\n')
